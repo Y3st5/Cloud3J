@@ -11958,7 +11958,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Cloud2026.Runtime::Cloud2026.Services.UGSAuthService
   initializeOnAwake: 1
-  profileName: 
+  profileName: Lab08Evidence
   environmentName: production
 --- !u!4 &1897824347
 Transform:
@@ -11999,6 +11999,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2be7c3323b5f3274ab1c08e39a071bcd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cloud2026.Runtime::Cloud2026.Services.UGSEconomiaService
+  UsarServidor: 1
 --- !u!1 &1982791965
 GameObject:
   m_ObjectHideFlags: 0
