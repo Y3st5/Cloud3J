@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Unity.Services.Core;
 using Unity.Services.Core.Environments;
 using Unity.Services.Authentication;
@@ -22,8 +23,9 @@ namespace Cloud2026.Services
         public event Action<string> OnAccountLinked;
 
         [Header("Configuración")]
-        [Tooltip("Si es true, intenta inicializar Unity Services automáticamente en Awake.")]
-        [SerializeField] private bool initializeOnAwake = true;
+        [Tooltip("Si es true, intenta inicializar Unity Services automáticamente en Start.")]
+        [FormerlySerializedAs("initializeOnAwake")]
+        [SerializeField] private bool initializeOnStart = true;
 
         [Tooltip("Perfil de autenticación a utilizar (opcional, útil para pruebas multi-jugador locales).")]
         [SerializeField] private string profileName = "";
@@ -63,9 +65,10 @@ namespace Cloud2026.Services
         private Task _initializationTask;
         private bool _isSigningIn = false;
 
-        private void Awake()
+        private void Start()
         {
-            if (initializeOnAwake)
+            // Leaderboards resets its service singleton after the scene is loaded in the editor.
+            if (initializeOnStart)
             {
                 _ = InitializeAsync();
             }

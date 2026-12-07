@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
   m_Name: RemoteConfigDataStoreAsset
   m_EditorClassIdentifier: Unity.RemoteConfig.Editor::Unity.RemoteConfig.Editor.RemoteConfigDataStore
-  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"bee64989-9b51-46d2-a794-6f860ba323f2\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"vida_base\",\r\n      \"type\": \"int\",\r\n     
+  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"c29fbef2-742d-439e-8886-7c46a834306e\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"vida_base\",\r\n      \"type\": \"long\",\r\n     
     \"value\": 100\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"9349642a-5cea-44e4-a85b-37a0e53ba17a\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"ataque_base\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n   
-    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"64d3565c-cee8-4e5f-b978-e86329d7b97f\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"defensa_base\",\r\n      \"type\": \"int\",\r\n     
+    \"0b585bba-8eba-4c64-821a-9f5b80e1bb96\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"ataque_base\",\r\n      \"type\": \"long\",\r\n      \"value\": 10\r\n   
+    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"812d61fe-acb9-423c-acc1-0fe8c1c998c1\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"defensa_base\",\r\n      \"type\": \"long\",\r\n     
     \"value\": 5\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"ae00cd84-2908-4b4c-8d63-7650c5ac8237\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"fc0c6602-60da-4499-ba0c-181fd05150b0\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"multiplicador_dificultad\",\r\n      \"type\": \"float\",\r\n     
     \"value\": 1.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"94336c78-235e-4c61-bfbb-bad4e79df28e\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"261a9276-fa57-42db-950b-f4415c2c6154\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"tabla_heroes\",\r\n      \"type\": \"json\",\r\n      \"schemaId\":
     null,\r\n      \"value\": {\r\n        \"heroes\": [\r\n          {\r\n           
     \"id\": \"guerrero\",\r\n            \"vida\": 140,\r\n            \"ataque\":
@@ -33,7 +33,7 @@ MonoBehaviour:
     \"velocidad\": 9\r\n          },\r\n          {\r\n            \"id\": \"mago\",\r\n           
     \"vida\": 80,\r\n            \"ataque\": 21,\r\n            \"defensa\": 3,\r\n           
     \"velocidad\": 7\r\n          }\r\n        ]\r\n      }\r\n    }\r\n  },\r\n 
-    {\r\n    \"metadata\": {\r\n      \"entityId\": \"a65fa11e-c4ec-4e96-929c-2b0bb4520da5\"\r\n   
+    {\r\n    \"metadata\": {\r\n      \"entityId\": \"2329563e-4603-4e14-9679-1162c223f615\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"catalogo_economia\",\r\n      \"type\":
     \"json\",\r\n      \"schemaId\": null,\r\n      \"value\": {\r\n        \"version\":
     1,\r\n        \"monedas\": [\r\n          {\r\n            \"id\": \"ORO\",\r\n           
@@ -52,7 +52,7 @@ MonoBehaviour:
     \"rareza\": \"raro\",\r\n            \"apilable\": false\r\n          },\r\n         
     {\r\n            \"id\": \"HEROE_COLOSO\",\r\n            \"nombre\": \"Coloso\",\r\n           
     \"rareza\": \"epico\",\r\n            \"apilable\": false\r\n          },\r\n         
-    {\r\n            \"id\": \"CAJA_BASICA\",\r\n            \"nombre\": \"Caja b\xC3\xA1sica\",\r\n           
+    {\r\n            \"id\": \"CAJA_BASICA\",\r\n            \"nombre\": \"Caja b\xE1sica\",\r\n           
     \"rareza\": \"comun\",\r\n            \"apilable\": true\r\n          }\r\n       
     ],\r\n        \"compras\": [\r\n          {\r\n            \"id\": \"COMPRA_GUERRERO\",\r\n           
     \"cuestaMoneda\": \"ORO\",\r\n            \"cuestaCantidad\": 500,\r\n           
@@ -67,16 +67,17 @@ MonoBehaviour:
     \"ORO\",\r\n            \"cuestaCantidad\": 100,\r\n            \"entregaItem\":
     \"CAJA_BASICA\",\r\n            \"entregaCantidad\": 1\r\n          }\r\n       
     ]\r\n      }\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"b1d5d200-a0ce-412d-8a38-ed81a6892719\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"aeeeba41-c71e-4b22-9515-8b7f3f3ab02b\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"rivales_npc\",\r\n      \"type\": \"json\",\r\n      \"schemaId\":
-    null,\r\n      \"value\": {\r\n        \"rivales\": [\r\n          {\r\n           
-    \"id\": \"bandidos\",\r\n            \"nombre\": \"Bandidos\",\r\n           
-    \"equipo\": [\r\n              {\r\n                \"id\": \"BANDIDO\",\r\n               
-    \"vida\": 90,\r\n                \"ataque\": 13,\r\n                \"defensa\":
-    4,\r\n                \"velocidad\": 8\r\n              }\r\n            ],\r\n           
-    \"recompensaOro\": 150,\r\n            \"recompensaTrofeos\": 5\r\n         
-    },\r\n          {\r\n            \"id\": \"cazadores\",\r\n            \"nombre\":
-    \"Cazadores\",\r\n            \"equipo\": [\r\n              {\r\n               
+    null,\r\n      \"value\": {\r\n        \"pvp\": {\r\n          \"recompensaOro\":
+    200,\r\n          \"recompensaTrofeos\": 10\r\n        },\r\n        \"rivales\":
+    [\r\n          {\r\n            \"id\": \"bandidos\",\r\n            \"nombre\":
+    \"Bandidos\",\r\n            \"equipo\": [\r\n              {\r\n               
+    \"id\": \"BANDIDO\",\r\n                \"vida\": 90,\r\n                \"ataque\":
+    13,\r\n                \"defensa\": 4,\r\n                \"velocidad\": 8\r\n             
+    }\r\n            ],\r\n            \"recompensaOro\": 150,\r\n            \"recompensaTrofeos\":
+    5\r\n          },\r\n          {\r\n            \"id\": \"cazadores\",\r\n           
+    \"nombre\": \"Cazadores\",\r\n            \"equipo\": [\r\n              {\r\n               
     \"id\": \"CAZADOR_ARQUERO\",\r\n                \"vida\": 100,\r\n               
     \"ataque\": 16,\r\n                \"defensa\": 6,\r\n                \"velocidad\":
     11\r\n              },\r\n              {\r\n                \"id\": \"CAZADOR_GUARDIA\",\r\n               
@@ -89,19 +90,49 @@ MonoBehaviour:
     \"ataque\": 22,\r\n                \"defensa\": 13,\r\n                \"velocidad\":
     10\r\n              }\r\n            ],\r\n            \"recompensaOro\": 400,\r\n           
     \"recompensaTrofeos\": 20\r\n          }\r\n        ]\r\n      }\r\n    }\r\n 
-    }\r\n]"
-  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"bee64989-9b51-46d2-a794-6f860ba323f2\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"vida_base\",\r\n      \"type\": \"int\",\r\n     
+    },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"e5998018-20fe-4b7a-a2be-c4a2ca87b4e9\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"progresion\",\r\n      \"type\": \"json\",\r\n     
+    \"schemaId\": null,\r\n      \"value\": {\r\n        \"experiencia\": {\r\n         
+    \"victoria\": 50,\r\n          \"derrota\": 15,\r\n          \"porTurno\": 1,\r\n         
+    \"topeTurnos\": 20,\r\n          \"caidosGanan\": false\r\n        },\r\n       
+    \"niveles\": {\r\n          \"maximo\": 10,\r\n          \"costoBase\": 100\r\n       
+    },\r\n        \"botin\": {\r\n          \"premios\": [\r\n            {\r\n             
+    \"id\": \"ORO\",\r\n              \"tipo\": \"moneda\",\r\n              \"cantidad\":
+    25,\r\n              \"peso\": 40\r\n            },\r\n            {\r\n             
+    \"id\": \"POCION\",\r\n              \"tipo\": \"objeto\",\r\n              \"cantidad\":
+    1,\r\n              \"peso\": 40\r\n            },\r\n            {\r\n             
+    \"id\": \"NINGUNO\",\r\n              \"tipo\": \"objeto\",\r\n             
+    \"cantidad\": 0,\r\n              \"peso\": 20\r\n            }\r\n         
+    ]\r\n        },\r\n        \"nodos\": [\r\n          {\r\n            \"id\":
+    \"TALENTO_ATAQUE_1\",\r\n            \"nivelMinimo\": 1,\r\n            \"costo\":
+    100,\r\n            \"requiere\": []\r\n          },\r\n          {\r\n           
+    \"id\": \"TALENTO_ATAQUE_2\",\r\n            \"nivelMinimo\": 2,\r\n           
+    \"costo\": 300,\r\n            \"requiere\": [\r\n              \"TALENTO_ATAQUE_1\"\r\n           
+    ]\r\n          },\r\n          {\r\n            \"id\": \"TALENTO_DEFENSA_1\",\r\n           
+    \"nivelMinimo\": 1,\r\n            \"costo\": 100,\r\n            \"requiere\":
+    []\r\n          },\r\n          {\r\n            \"id\": \"MAESTRIA\",\r\n           
+    \"nivelMinimo\": 3,\r\n            \"costo\": 500,\r\n            \"requiere\":
+    [\r\n              \"TALENTO_ATAQUE_2\",\r\n              \"TALENTO_DEFENSA_1\"\r\n           
+    ]\r\n          }\r\n        ]\r\n      }\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"a527e0a9-a924-4665-b9b0-caa5e9f7befa\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"campana_evento\",\r\n      \"type\": \"json\",\r\n     
+    \"schemaId\": null,\r\n      \"value\": {\r\n        \"activo\": false\r\n     
+    }\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"535a0824-1035-4661-bc54-803562711c77\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"bonus_bienvenida\",\r\n      \"type\":
+    \"json\",\r\n      \"schemaId\": null,\r\n      \"value\": {\r\n        \"moneda\":
+    \"ORO\",\r\n        \"cantidad\": 0\r\n      }\r\n    }\r\n  }\r\n]"
+  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"c29fbef2-742d-439e-8886-7c46a834306e\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"vida_base\",\r\n      \"type\": \"long\",\r\n     
     \"value\": 100\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"9349642a-5cea-44e4-a85b-37a0e53ba17a\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"ataque_base\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n   
-    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"64d3565c-cee8-4e5f-b978-e86329d7b97f\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"defensa_base\",\r\n      \"type\": \"int\",\r\n     
+    \"0b585bba-8eba-4c64-821a-9f5b80e1bb96\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"ataque_base\",\r\n      \"type\": \"long\",\r\n      \"value\": 10\r\n   
+    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"812d61fe-acb9-423c-acc1-0fe8c1c998c1\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"defensa_base\",\r\n      \"type\": \"long\",\r\n     
     \"value\": 5\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"ae00cd84-2908-4b4c-8d63-7650c5ac8237\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"fc0c6602-60da-4499-ba0c-181fd05150b0\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"multiplicador_dificultad\",\r\n      \"type\": \"float\",\r\n     
     \"value\": 1.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"94336c78-235e-4c61-bfbb-bad4e79df28e\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"261a9276-fa57-42db-950b-f4415c2c6154\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"tabla_heroes\",\r\n      \"type\": \"json\",\r\n      \"schemaId\":
     null,\r\n      \"value\": {\r\n        \"heroes\": [\r\n          {\r\n           
     \"id\": \"guerrero\",\r\n            \"vida\": 140,\r\n            \"ataque\":
@@ -111,7 +142,7 @@ MonoBehaviour:
     \"velocidad\": 9\r\n          },\r\n          {\r\n            \"id\": \"mago\",\r\n           
     \"vida\": 80,\r\n            \"ataque\": 21,\r\n            \"defensa\": 3,\r\n           
     \"velocidad\": 7\r\n          }\r\n        ]\r\n      }\r\n    }\r\n  },\r\n 
-    {\r\n    \"metadata\": {\r\n      \"entityId\": \"a65fa11e-c4ec-4e96-929c-2b0bb4520da5\"\r\n   
+    {\r\n    \"metadata\": {\r\n      \"entityId\": \"2329563e-4603-4e14-9679-1162c223f615\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"catalogo_economia\",\r\n      \"type\":
     \"json\",\r\n      \"schemaId\": null,\r\n      \"value\": {\r\n        \"version\":
     1,\r\n        \"monedas\": [\r\n          {\r\n            \"id\": \"ORO\",\r\n           
@@ -130,7 +161,7 @@ MonoBehaviour:
     \"rareza\": \"raro\",\r\n            \"apilable\": false\r\n          },\r\n         
     {\r\n            \"id\": \"HEROE_COLOSO\",\r\n            \"nombre\": \"Coloso\",\r\n           
     \"rareza\": \"epico\",\r\n            \"apilable\": false\r\n          },\r\n         
-    {\r\n            \"id\": \"CAJA_BASICA\",\r\n            \"nombre\": \"Caja b\xC3\xA1sica\",\r\n           
+    {\r\n            \"id\": \"CAJA_BASICA\",\r\n            \"nombre\": \"Caja b\xE1sica\",\r\n           
     \"rareza\": \"comun\",\r\n            \"apilable\": true\r\n          }\r\n       
     ],\r\n        \"compras\": [\r\n          {\r\n            \"id\": \"COMPRA_GUERRERO\",\r\n           
     \"cuestaMoneda\": \"ORO\",\r\n            \"cuestaCantidad\": 500,\r\n           
@@ -145,16 +176,17 @@ MonoBehaviour:
     \"ORO\",\r\n            \"cuestaCantidad\": 100,\r\n            \"entregaItem\":
     \"CAJA_BASICA\",\r\n            \"entregaCantidad\": 1\r\n          }\r\n       
     ]\r\n      }\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"b1d5d200-a0ce-412d-8a38-ed81a6892719\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"aeeeba41-c71e-4b22-9515-8b7f3f3ab02b\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"rivales_npc\",\r\n      \"type\": \"json\",\r\n      \"schemaId\":
-    null,\r\n      \"value\": {\r\n        \"rivales\": [\r\n          {\r\n           
-    \"id\": \"bandidos\",\r\n            \"nombre\": \"Bandidos\",\r\n           
-    \"equipo\": [\r\n              {\r\n                \"id\": \"BANDIDO\",\r\n               
-    \"vida\": 90,\r\n                \"ataque\": 13,\r\n                \"defensa\":
-    4,\r\n                \"velocidad\": 8\r\n              }\r\n            ],\r\n           
-    \"recompensaOro\": 150,\r\n            \"recompensaTrofeos\": 5\r\n         
-    },\r\n          {\r\n            \"id\": \"cazadores\",\r\n            \"nombre\":
-    \"Cazadores\",\r\n            \"equipo\": [\r\n              {\r\n               
+    null,\r\n      \"value\": {\r\n        \"pvp\": {\r\n          \"recompensaOro\":
+    200,\r\n          \"recompensaTrofeos\": 10\r\n        },\r\n        \"rivales\":
+    [\r\n          {\r\n            \"id\": \"bandidos\",\r\n            \"nombre\":
+    \"Bandidos\",\r\n            \"equipo\": [\r\n              {\r\n               
+    \"id\": \"BANDIDO\",\r\n                \"vida\": 90,\r\n                \"ataque\":
+    13,\r\n                \"defensa\": 4,\r\n                \"velocidad\": 8\r\n             
+    }\r\n            ],\r\n            \"recompensaOro\": 150,\r\n            \"recompensaTrofeos\":
+    5\r\n          },\r\n          {\r\n            \"id\": \"cazadores\",\r\n           
+    \"nombre\": \"Cazadores\",\r\n            \"equipo\": [\r\n              {\r\n               
     \"id\": \"CAZADOR_ARQUERO\",\r\n                \"vida\": 100,\r\n               
     \"ataque\": 16,\r\n                \"defensa\": 6,\r\n                \"velocidad\":
     11\r\n              },\r\n              {\r\n                \"id\": \"CAZADOR_GUARDIA\",\r\n               
@@ -167,8 +199,41 @@ MonoBehaviour:
     \"ataque\": 22,\r\n                \"defensa\": 13,\r\n                \"velocidad\":
     10\r\n              }\r\n            ],\r\n            \"recompensaOro\": 400,\r\n           
     \"recompensaTrofeos\": 20\r\n          }\r\n        ]\r\n      }\r\n    }\r\n 
-    }\r\n]"
+    },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"e5998018-20fe-4b7a-a2be-c4a2ca87b4e9\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"progresion\",\r\n      \"type\": \"json\",\r\n     
+    \"schemaId\": null,\r\n      \"value\": {\r\n        \"experiencia\": {\r\n         
+    \"victoria\": 50,\r\n          \"derrota\": 15,\r\n          \"porTurno\": 1,\r\n         
+    \"topeTurnos\": 20,\r\n          \"caidosGanan\": false\r\n        },\r\n       
+    \"niveles\": {\r\n          \"maximo\": 10,\r\n          \"costoBase\": 100\r\n       
+    },\r\n        \"botin\": {\r\n          \"premios\": [\r\n            {\r\n             
+    \"id\": \"ORO\",\r\n              \"tipo\": \"moneda\",\r\n              \"cantidad\":
+    25,\r\n              \"peso\": 40\r\n            },\r\n            {\r\n             
+    \"id\": \"POCION\",\r\n              \"tipo\": \"objeto\",\r\n              \"cantidad\":
+    1,\r\n              \"peso\": 40\r\n            },\r\n            {\r\n             
+    \"id\": \"NINGUNO\",\r\n              \"tipo\": \"objeto\",\r\n             
+    \"cantidad\": 0,\r\n              \"peso\": 20\r\n            }\r\n         
+    ]\r\n        },\r\n        \"nodos\": [\r\n          {\r\n            \"id\":
+    \"TALENTO_ATAQUE_1\",\r\n            \"nivelMinimo\": 1,\r\n            \"costo\":
+    100,\r\n            \"requiere\": []\r\n          },\r\n          {\r\n           
+    \"id\": \"TALENTO_ATAQUE_2\",\r\n            \"nivelMinimo\": 2,\r\n           
+    \"costo\": 300,\r\n            \"requiere\": [\r\n              \"TALENTO_ATAQUE_1\"\r\n           
+    ]\r\n          },\r\n          {\r\n            \"id\": \"TALENTO_DEFENSA_1\",\r\n           
+    \"nivelMinimo\": 1,\r\n            \"costo\": 100,\r\n            \"requiere\":
+    []\r\n          },\r\n          {\r\n            \"id\": \"MAESTRIA\",\r\n           
+    \"nivelMinimo\": 3,\r\n            \"costo\": 500,\r\n            \"requiere\":
+    [\r\n              \"TALENTO_ATAQUE_2\",\r\n              \"TALENTO_DEFENSA_1\"\r\n           
+    ]\r\n          }\r\n        ]\r\n      }\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"a527e0a9-a924-4665-b9b0-caa5e9f7befa\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"campana_evento\",\r\n      \"type\": \"json\",\r\n     
+    \"schemaId\": null,\r\n      \"value\": {\r\n        \"activo\": false\r\n     
+    }\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"535a0824-1035-4661-bc54-803562711c77\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"bonus_bienvenida\",\r\n      \"type\":
+    \"json\",\r\n      \"schemaId\": null,\r\n      \"value\": {\r\n        \"moneda\":
+    \"ORO\",\r\n        \"cantidad\": 0\r\n      }\r\n    }\r\n  }\r\n]"
   _environments: "[\r\n  {\r\n    \"projectId\": \"88a3d607-604f-4749-8049-ae1620d2ab30\",\r\n   
     \"name\": \"production\",\r\n    \"id\": \"6dbaed64-c9fb-4a35-a1c8-89a092476c32\",\r\n   
     \"isDefault\": true,\r\n    \"createdAt\": \"2026-09-01T02:48:51Z\",\r\n    \"updatedAt\":
-    \"2026-09-01T02:48:51Z\"\r\n  }\r\n]"
+    \"2026-09-01T02:48:51Z\"\r\n  },\r\n  {\r\n    \"projectId\": \"88a3d607-604f-4749-8049-ae1620d2ab30\",\r\n   
+    \"name\": \"development\",\r\n    \"id\": \"3b5ac280-eb97-4ffb-8f7a-a1287db3f747\",\r\n   
+    \"isDefault\": false,\r\n    \"createdAt\": \"2026-12-02T05:10:37Z\",\r\n   
+    \"updatedAt\": \"2026-12-02T05:10:37Z\"\r\n  }\r\n]"

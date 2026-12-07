@@ -17,17 +17,29 @@ public sealed class AccionCombate
 }
 public sealed class SimulacionCombate
 {
+    public HashSet<string> Supervivientes { get; set; } = new();
     public bool Victoria { get; set; } public int Turnos { get; set; }
     public List<AccionCombate> BattleLog { get; set; } = new();
 }
 public sealed class ResultadoCombate
 {
+    public int PuestoEnRanking { get; set; }
+    public PremioBotin? Botin { get; set; }
+    public int ExperienciaGanada { get; set; }
+    public int NivelCuenta { get; set; }
+    public int NivelRival { get; set; }
+    public List<string> HeroesQueSubieron { get; set; } = new();
+    public bool Repetida { get; set; }
+    public bool Exito { get; set; } = true;
+    public string Mensaje { get; set; } = "";
     public int Semilla { get; set; } public string IdRival { get; set; } = "";
     public List<BattleHero> EquipoPropio { get; set; } = new(); public List<BattleHero> EquipoRival { get; set; } = new();
     public bool Victoria { get; set; } public int Turnos { get; set; }
     public List<AccionCombate> BattleLog { get; set; } = new(); public int RecompensaOro { get; set; }
     public int SaldoResultante { get; set; } public bool Repeticion { get; set; } public string FechaUtc { get; set; } = "";
     public ResultadoCombate Clone() => JsonConvert.DeserializeObject<ResultadoCombate>(JsonConvert.SerializeObject(this))!;
+    public static ResultadoCombate Rechazo(string idRival, string mensaje) =>
+        new() { Exito = false, IdRival = idRival, Mensaje = mensaje };
 }
 public sealed class CombateGuardado
 {
@@ -71,7 +83,14 @@ public static class SimuladorCombate
                 if (!own.Any(IsAlive) || !enemy.Any(IsAlive)) break;
             }
         }
-        return new SimulacionCombate { Victoria = own.Any(IsAlive) && !enemy.Any(IsAlive), Turnos = turn, BattleLog = log };
+        var survivors = own.Where(IsAlive).Select(hero => hero.Id).ToHashSet(StringComparer.Ordinal);
+        return new SimulacionCombate
+        {
+            Victoria = survivors.Count > 0 && !enemy.Any(IsAlive),
+            Turnos = turn,
+            BattleLog = log,
+            Supervivientes = survivors
+        };
     }
 
     private static bool IsAlive(BattleHero hero) => hero.VidaRestante > 0;

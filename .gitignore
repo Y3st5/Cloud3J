@@ -123,3 +123,6 @@ Assets/GUIPackCartoon.meta
 # Unity regenera este archivo al vincular el proyecto con UGS, y su EnvironmentId
 # es un Guid: versionarlo vacio rompe la inicializacion del Editor.
 /[Pp]roject[Ss]ettings/Packages/com.unity.services.core/Settings.json
+
+# Respaldos de Cloud Code
+*.ccmzip

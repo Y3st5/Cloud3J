@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/remote-config.schema.json",
+  "entries": {
+    "temporada": {
+      "premios": {
+        "Oro": "Corona de oro (+20 GEMAS)",
+        "Plata": "Corona de plata (+10 GEMAS)",
+        "Bronce": "Corona de bronce (+5 GEMAS)"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"name":"Cloud2026.Lab15Preparation.Editor","references":["Unity.Services.Core.Environments.Editor","Unity.Services.DeploymentApi"],"includePlatforms":["Editor"]}
+

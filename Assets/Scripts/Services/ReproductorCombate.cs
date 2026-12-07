@@ -33,8 +33,26 @@ namespace Cloud2026.Services
     }
 
     [Serializable]
+    public class PremioBotinCliente
+    {
+        public string Id;
+        public string Tipo;
+        public int Cantidad;
+        public int Peso;
+    }
+
+    [Serializable]
     public class ResultadoCombateCliente
     {
+        public bool Exito = true;
+        public string Mensaje;
+        public int ExperienciaGanada;
+        public int PuestoEnRanking;
+        public PremioBotinCliente Botin;
+        public int NivelCuenta;
+        public int NivelRival;
+        public List<string> HeroesQueSubieron;
+        public bool Repetida;
         public int Semilla;
         public string IdRival;
         public List<BattleHeroCliente> EquipoPropio = new List<BattleHeroCliente>();
@@ -61,25 +79,34 @@ namespace Cloud2026.Services
         [SerializeField] private Slider[] barrasEquipoRival = Array.Empty<Slider>();
         [SerializeField, Min(0f)] private float segundosPorAccion = 0.6f;
 
+        public event Action<ResultadoCombateCliente> CombateIniciado;
         public event Action<AccionCombateCliente> AccionReproducida;
         public event Action<ResultadoCombateCliente> CombateTerminado;
 
         private ResultadoCombateCliente _ultimoResultado;
 
-        public async Task<ResultadoCombateCliente> PelearAsync(List<string> equipo, string idRival)
+        public static string NuevaOperacion() => Guid.NewGuid().ToString("D");
+
+        public Task<ResultadoCombateCliente> PelearAsync(List<string> equipo, string idRival) =>
+            PelearAsync(equipo, idRival, NuevaOperacion());
+
+        public async Task<ResultadoCombateCliente> PelearAsync(List<string> equipo, string idRival, string idOperacion)
         {
             if (equipo == null || equipo.Count < 1 || equipo.Count > 3)
                 throw new ArgumentException("El equipo debe contener entre uno y tres héroes.", nameof(equipo));
             var args = new Dictionary<string, object>
             {
                 { "equipo", equipo },
-                { "idRival", idRival }
+                { "idRival", idRival },
+                { "idOperacion", idOperacion }
             };
 
             try
             {
                 var result = await CloudCodeService.Instance.CallModuleEndpointAsync<ResultadoCombateCliente>(
                     "Tienda", "ResolverCombate", args);
+                if (result != null && !result.Exito) return result;
+                Telemetria.Combate(result);
                 await ReproducirAsync(result);
                 _ultimoResultado = result;
                 return result;
@@ -166,8 +193,13 @@ namespace Cloud2026.Services
             try
             {
                 var args = new Dictionary<string, object> { { "equipo", equipo }, { "idRival", idRival } };
-                await CloudCodeService.Instance.CallModuleEndpointAsync<ResultadoCombateCliente>(
+                var result = await CloudCodeService.Instance.CallModuleEndpointAsync<ResultadoCombateCliente>(
                     "Tienda", "ResolverCombate", args);
+                if (result != null && !result.Exito)
+                {
+                    Debug.Log($"[Validación S08] '{nombre}' rechazado por el servidor: {result.Mensaje}");
+                    return;
+                }
                 Debug.LogError($"[Validación S08] El caso '{nombre}' no fue rechazado por el servidor.");
             }
             catch (CloudCodeException ex)
@@ -201,6 +233,7 @@ namespace Cloud2026.Services
             InicializarBarras(barrasEquipoRival, result.EquipoRival);
             if (registroText != null) registroText.text = string.Empty;
             if (resultadoText != null) resultadoText.text = "Reproduciendo combate...";
+            CombateIniciado?.Invoke(result);
 
             var log = new StringBuilder();
             foreach (var accion in result.BattleLog ?? new List<AccionCombateCliente>())

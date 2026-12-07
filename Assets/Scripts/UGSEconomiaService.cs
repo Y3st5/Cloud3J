@@ -20,7 +20,7 @@ namespace Cloud2026.Services
     [Serializable] public class MonedaSaldo { public string id; public int cantidad; }
     [Serializable] public class SaldosJugador { public int version = 1; public List<MonedaSaldo> monedas = new List<MonedaSaldo>(); }
     [Serializable] public class InventarioJugador { public int version = 1; public List<string> objetos = new List<string>(); public List<string> heroes = new List<string>(); }
-    [Serializable] public class CompraCatalogo { public string id; public string cuestaMoneda; public int cuestaCantidad; public string entregaItem; }
+    [Serializable] public class CompraCatalogo { public string id; public string cuestaMoneda; public int cuestaCantidad; public string entregaItem; public int entregaCantidad = 1; }
     [Serializable] public class CatalogoEconomiaParaCompra { public List<CompraCatalogo> compras; }
     public class UGSEconomiaService : MonoBehaviour
     {
@@ -33,6 +33,56 @@ namespace Cloud2026.Services
         private string _ultimaOperacionCompraId;
         private string _ultimaCompraId;
         private bool _ultimaCompraAceptada;
+
+        public static async Task VerificarConflictoS06Async()
+        {
+            try
+            {
+                var datos = CloudSaveService.Instance.Data.Player;
+                var llaves = new HashSet<string> { "saldos", "inventario" };
+                var antes = await datos.LoadAsync(llaves);
+                var saldos = antes["saldos"].Value.GetAs<SaldosJugador>();
+                var inventario = antes["inventario"].Value.GetAs<InventarioJugador>();
+                var marca = JsonUtility.FromJson<SaldosJugador>(JsonUtility.ToJson(saldos));
+                marca.version++;
+                var nuevo = await datos.SaveAsync(new Dictionary<string, SaveItem>
+                {
+                    ["saldos"] = new SaveItem(marca, antes["saldos"].WriteLock)
+                });
+                try
+                {
+                    await datos.SaveAsync(new Dictionary<string, SaveItem>
+                    {
+                        ["saldos"] = new SaveItem(saldos, antes["saldos"].WriteLock),
+                        ["inventario"] = new SaveItem(inventario, antes["inventario"].WriteLock)
+                    });
+                    Debug.LogError("[S06] El lote con el write lock caducado fue aceptado.");
+                }
+                catch (CloudSaveConflictException)
+                {
+                    var despues = await datos.LoadAsync(llaves);
+                    var intacto = despues["inventario"].WriteLock == antes["inventario"].WriteLock
+                        && despues["saldos"].WriteLock == nuevo["saldos"];
+                    if (intacto)
+                        Debug.Log("[S06] CONFLICTO confirmado: lote rechazado. Los write locks vigentes de saldos e inventario se conservaron.");
+                    else
+                        Debug.LogError("[S06] El lote fue rechazado, pero cambiaron los write locks vigentes.");
+                }
+                finally
+                {
+                    var vigente = await datos.LoadAsync(new HashSet<string> { "saldos" });
+                    if (vigente["saldos"].WriteLock == nuevo["saldos"])
+                        await datos.SaveAsync(new Dictionary<string, SaveItem>
+                        {
+                            ["saldos"] = new SaveItem(saldos, nuevo["saldos"])
+                        });
+                }
+            }
+            catch (Exception error)
+            {
+                Debug.LogException(error);
+            }
+        }
 
         public async Task CargarEconomia()
         {
@@ -80,7 +130,8 @@ namespace Cloud2026.Services
                 }
 
                 // Guardar el nuevo saldo en la nube
-                await CloudSaveService.Instance.Data.Player.SaveAsync(new Dictionary<string, object> { { "saldos", Saldos } });
+                var cerrojosIniciales = await CloudSaveService.Instance.Data.Player.SaveAsync(new Dictionary<string, object> { { "saldos", Saldos } });
+                Cerrojos["saldos"] = cerrojosIniciales["saldos"];
                 Debug.Log("[Economia] Jugador nuevo: saldo inicial creado desde el catálogo y guardado en la nube.");
             }
 
@@ -121,7 +172,10 @@ namespace Cloud2026.Services
             if (compra == null) return false;
 
             // 2. Buscar el saldo actual de la moneda requerida
-            var monedaSaldo = Saldos.monedas.Find(m => m.id == compra.cuestaMoneda);
+            if (compra.cuestaCantidad <= 0 || compra.entregaCantidad <= 0 || string.IsNullOrWhiteSpace(compra.entregaItem)) return false;
+            var saldosNuevos = JsonUtility.FromJson<SaldosJugador>(JsonUtility.ToJson(Saldos));
+            var inventarioNuevo = JsonUtility.FromJson<InventarioJugador>(JsonUtility.ToJson(Inventario));
+            var monedaSaldo = saldosNuevos.monedas.Find(m => m.id == compra.cuestaMoneda);
             int saldoActual = monedaSaldo != null ? monedaSaldo.cantidad : 0;
 
             // Validación de fondos insuficientes (Paso 7 y 8)
@@ -134,27 +188,26 @@ namespace Cloud2026.Services
             // 3. Aplicar el cobro y entregar el ítem sobre copias locales
             monedaSaldo.cantidad -= compra.cuestaCantidad;
 
-            if (compra.entregaItem.StartsWith("HEROE_"))
-                Inventario.heroes.Add(compra.entregaItem);
-            else
-                Inventario.objetos.Add(compra.entregaItem);
+            var destino = compra.entregaItem.StartsWith("HEROE_", StringComparison.Ordinal)
+                ? inventarioNuevo.heroes : inventarioNuevo.objetos;
+            for (int i = 0; i < compra.entregaCantidad; i++)
+                destino.Add(compra.entregaItem);
 
             // 4. Guardar en Cloud Save usando UNA SOLA llamada con ambos cerrojos (Write Locks) (Paso 7)
             var datosGuardar = new Dictionary<string, SaveItem>
             {
-                { "saldos", new SaveItem(Saldos, Cerrojos.ContainsKey("saldos") ? Cerrojos["saldos"] : null) },
-                { "inventario", new SaveItem(Inventario, Cerrojos.ContainsKey("inventario") ? Cerrojos["inventario"] : null) }
+                { "saldos", new SaveItem(saldosNuevos, Cerrojos.ContainsKey("saldos") ? Cerrojos["saldos"] : null) },
+                { "inventario", new SaveItem(inventarioNuevo, Cerrojos.ContainsKey("inventario") ? Cerrojos["inventario"] : null) }
             };
 
             try
             {
-                await CloudSaveService.Instance.Data.Player.SaveAsync(datosGuardar);
+                var cerrojosNuevos = await CloudSaveService.Instance.Data.Player.SaveAsync(datosGuardar);
+                Saldos = saldosNuevos;
+                Inventario = inventarioNuevo;
                 Debug.Log($"[Economia] ¡COMPRA EXITOSA! Compraste {compra.entregaItem} por {compra.cuestaCantidad} de {compra.cuestaMoneda}.");
 
-                // Actualizar cerrojos tras el guardado exitoso
-                var llaves = new HashSet<string> { "saldos", "inventario" };
-                var nuevosDatos = await CloudSaveService.Instance.Data.Player.LoadAsync(llaves);
-                foreach (var par in nuevosDatos) Cerrojos[par.Key] = par.Value.WriteLock;
+                foreach (var par in cerrojosNuevos) Cerrojos[par.Key] = par.Value;
 
                 return true;
             }
@@ -203,6 +256,7 @@ namespace Cloud2026.Services
                 var resultado = await CloudCodeService.Instance.CallModuleEndpointAsync<ResultadoCompraCliente>(
                     "Tienda", "ComprarHeroe", argumentos);
                 if (resultado == null) return null;
+                Telemetria.Compra(resultado);
                 Debug.Log($"[Economia] Resultado autoritativo: {resultado.Mensaje}, saldo={resultado.SaldoResultante}, repetida={resultado.Repetida}");
                 _ultimaOperacionCompraId = _operacionPendienteId;
                 _ultimaCompraId = idCompra;
@@ -360,6 +414,9 @@ namespace Cloud2026.Services
         public string Mensaje;
         public string IdItem;
         public int SaldoResultante;
+        public string Moneda;
+        public int Precio;
+        public int Faltante;
     }
 
     [Serializable]

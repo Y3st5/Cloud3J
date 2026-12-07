@@ -60,6 +60,9 @@ namespace Cloud2026.Core
             }
 
             EnsureServicesAssigned();
+            gameObject.AddComponent<PrivacidadAnalytics>();
+            gameObject.AddComponent<EventoLiveOps>();
+            gameObject.AddComponent<TiendaPanel>();
         }
 
         private async void Start()
@@ -71,6 +74,7 @@ namespace Cloud2026.Core
                     // 1. Inicializamos Unity Services
                     await authService.InitializeAsync();
                     OnServicesReady?.Invoke();
+                    Telemetria.Inicio();
 
                     // 2. Intentamos login anónimo si está configurado
                     if (autoLoginAnonymous && !authService.IsSignedIn)

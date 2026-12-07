@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/remote-config.schema.json",
+  "entries": {
+    "vida_base": 100,
+    "ataque_base": 10,
+    "defensa_base": 5,
+    "multiplicador_dificultad": 1.0,
+    "tabla_heroes": {
+      "heroes": [
+        {
+          "id": "guerrero",
+          "vida": 140,
+          "ataque": 12,
+          "defensa": 9,
+          "velocidad": 8
+        },
+        {
+          "id": "arquera",
+          "vida": 90,
+          "ataque": 17,
+          "defensa": 4,
+          "velocidad": 9
+        },
+        {
+          "id": "mago",
+          "vida": 80,
+          "ataque": 21,
+          "defensa": 3,
+          "velocidad": 7
+        }
+      ]
+    }
+  }
+}

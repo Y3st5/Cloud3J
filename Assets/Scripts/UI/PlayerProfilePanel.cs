@@ -23,6 +23,7 @@ namespace Cloud2026.UI
     {
         private const int SimulatedExperienceGain = 25;
         private const string TestMissionId = "tutorial_mission_01";
+        private double inicioTutorial;
         private const string TestUnlockId = "skin_test";
 
         [Header("Perfil")]
@@ -63,6 +64,7 @@ namespace Cloud2026.UI
 
         private void Start()
         {
+            inicioTutorial = Time.realtimeSinceStartupAsDouble;
             FindService();
             WireButtons();
             RenderProfile();
@@ -143,7 +145,8 @@ namespace Cloud2026.UI
             _profile ??= new PlayerProfile();
             _profile.Experience += SimulatedExperienceGain;
 
-            if (!_profile.CompletedMissionIds.Contains(TestMissionId))
+            var tutorialNuevo = !_profile.CompletedMissionIds.Contains(TestMissionId);
+            if (tutorialNuevo)
             {
                 _profile.CompletedMissionIds.Add(TestMissionId);
             }
@@ -163,6 +166,8 @@ namespace Cloud2026.UI
 
             if (ok)
             {
+                if (tutorialNuevo)
+                    Telemetria.Registrar(Eventos.TutorialCompletado, ("segundos", (int)(Time.realtimeSinceStartupAsDouble - inicioTutorial)));
                 SetText(statusText, "Perfil guardado en la nube.", ColorOk);
             }
         }

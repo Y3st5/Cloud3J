@@ -11957,7 +11957,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1000000000000000000000000000003, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cloud2026.Runtime::Cloud2026.Services.UGSAuthService
-  initializeOnAwake: 1
+  initializeOnStart: 1
   profileName: Lab08Evidence
   environmentName: production
 --- !u!4 &1897824347

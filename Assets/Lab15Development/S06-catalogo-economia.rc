@@ -1,0 +1,92 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/remote-config.schema.json",
+  "entries": {
+    "catalogo_economia": {
+      "version": 1,
+      "monedas": [
+        {
+          "id": "ORO",
+          "nombre": "Oro",
+          "tipo": "blanda",
+          "inicial": 500,
+          "tope": 999999
+        },
+        {
+          "id": "GEMAS",
+          "nombre": "Gemas",
+          "tipo": "dura",
+          "inicial": 10,
+          "tope": 999999
+        }
+      ],
+      "items": [
+        {
+          "id": "HEROE_GUERRERO",
+          "nombre": "Guerrero",
+          "rareza": "comun",
+          "apilable": false
+        },
+        {
+          "id": "HEROE_ARQUERA",
+          "nombre": "Arquera",
+          "rareza": "comun",
+          "apilable": false
+        },
+        {
+          "id": "HEROE_MAGO",
+          "nombre": "Mago",
+          "rareza": "raro",
+          "apilable": false
+        },
+        {
+          "id": "HEROE_SANADORA",
+          "nombre": "Sanadora",
+          "rareza": "raro",
+          "apilable": false
+        },
+        {
+          "id": "HEROE_COLOSO",
+          "nombre": "Coloso",
+          "rareza": "epico",
+          "apilable": false
+        },
+        {
+          "id": "CAJA_BASICA",
+          "nombre": "Caja básica",
+          "rareza": "comun",
+          "apilable": true
+        }
+      ],
+      "compras": [
+        {
+          "id": "COMPRA_GUERRERO",
+          "cuestaMoneda": "ORO",
+          "cuestaCantidad": 500,
+          "entregaItem": "HEROE_GUERRERO",
+          "entregaCantidad": 1
+        },
+        {
+          "id": "COMPRA_MAGO",
+          "cuestaMoneda": "ORO",
+          "cuestaCantidad": 1200,
+          "entregaItem": "HEROE_MAGO",
+          "entregaCantidad": 1
+        },
+        {
+          "id": "COMPRA_COLOSO",
+          "cuestaMoneda": "GEMAS",
+          "cuestaCantidad": 40,
+          "entregaItem": "HEROE_COLOSO",
+          "entregaCantidad": 1
+        },
+        {
+          "id": "COMPRA_CAJA_BASICA",
+          "cuestaMoneda": "ORO",
+          "cuestaCantidad": 100,
+          "entregaItem": "CAJA_BASICA",
+          "entregaCantidad": 1
+        }
+      ]
+    }
+  }
+}
